@@ -3,14 +3,12 @@ package net.darkhax.bookshelf.common.impl.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.darkhax.bookshelf.common.api.commands.IEnumCommand;
-import net.darkhax.bookshelf.common.api.commands.PermissionLevel;
 import net.darkhax.bookshelf.common.api.loot.LootPoolEntryDescriptions;
 import net.darkhax.bookshelf.common.api.util.CommandHelper;
 import net.darkhax.bookshelf.common.api.util.TextHelper;
 import net.darkhax.bookshelf.common.impl.BookshelfMod;
 import net.darkhax.bookshelf.common.impl.data.loot.modifiers.ILootPoolHooks;
 import net.darkhax.bookshelf.common.mixin.access.loot.AccessorLootTable;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.HolderGetter;
@@ -120,11 +118,6 @@ public enum DebugCommands implements IEnumCommand {
             BookshelfMod.LOG.error("Failed to run debug command", e);
             throw e;
         }
-    }
-
-    @Override
-    public PermissionLevel requiredPermissionLevel() {
-        return PermissionLevel.OWNER;
     }
 
     @FunctionalInterface

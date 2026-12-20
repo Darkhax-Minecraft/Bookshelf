@@ -18,11 +18,15 @@ public class OutputSlot extends Slot {
     private final BiConsumer<Player, ItemStack> takeFunc;
 
     public OutputSlot(Container potContainer, int slot, int x, int y) {
-        this(potContainer, slot, x, y, null);
+        this(potContainer, slot, x, y, null, Section.RESULT);
+    }
+    
+    public OutputSlot(Container potContainer, int slot, int x, int y, Section section) {
+        this(potContainer, slot, x, y, null, section);
     }
 
-    public OutputSlot(Container potContainer, int slot, int x, int y, @Nullable BiConsumer<Player, ItemStack> takeFunc) {
-        super(potContainer, slot, x, y);
+    public OutputSlot(Container potContainer, int slot, int x, int y, @Nullable BiConsumer<Player, ItemStack> takeFunc, Section section) {
+        super(potContainer, slot, x, y, section);
         this.takeFunc = takeFunc;
     }
 

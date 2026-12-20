@@ -8,14 +8,15 @@ import net.darkhax.bookshelf.common.mixin.access.client.AccessorFontManager;
 import net.darkhax.bookshelf.common.mixin.access.client.AccessorMinecraft;
 import net.darkhax.bookshelf.common.mixin.access.entity.AccessorEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
@@ -185,6 +186,11 @@ public class TextHelper {
         modified.withStyle(style -> style.withFont(new FontDescription.Resource(font)));
         modified.getSiblings().forEach(sib -> applyFont(sib, font));
         return modified;
+    }
+
+    public static WrittenBookContent applyBookFont(WrittenBookContent original, Identifier font) {
+        final List<Filterable<Component>> modifiedPages = original.pages().stream().map(page -> page.map(component -> TextHelper.applyFont(component, font))).toList();
+        return original.withReplacedPages(modifiedPages);
     }
 
     /**

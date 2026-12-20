@@ -2,6 +2,7 @@ package net.darkhax.bookshelf.common.api.commands;
 
 import com.mojang.brigadier.Command;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.permissions.PermissionLevel;
 
 /**
  * Allows an enum to be used as a branching command path.
@@ -21,6 +22,6 @@ public interface IEnumCommand extends Command<CommandSourceStack> {
      * @return The required permission level.
      */
     default PermissionLevel requiredPermissionLevel() {
-        return PermissionLevel.ADMIN;
+        return PermissionLevel.OWNERS;
     }
 }

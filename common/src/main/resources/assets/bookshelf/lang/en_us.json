@@ -206,5 +206,6 @@
   "table.minecraft.spawners.trial_chamber.consumables.name": "Trial Chamber - Consumables",
   "table.minecraft.spawners.trial_chamber.items_to_drop_when_ominous.name": "Trial Chamber - Ominous Drops",
   "table.minecraft.spawners.trial_chamber.key.name": "Trial Chamber - Key",
-  "table.builtin.block_drops": "Block - %s"
+  "table.builtin.block_drops": "Block - %s",
+  "commands.bookshelf.font.not_book": "The target book must have the written book component!"
 }

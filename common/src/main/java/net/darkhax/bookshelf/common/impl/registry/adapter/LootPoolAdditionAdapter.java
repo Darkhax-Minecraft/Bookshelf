@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 
-import java.util.List;
 import java.util.Optional;
 
 /**

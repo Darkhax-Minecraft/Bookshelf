@@ -12,6 +12,7 @@ import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
@@ -90,7 +91,7 @@ public interface ContentProvider {
      *
      * @param registry Adapts registry requests to the current mod loader.
      */
-    default void defineCommandArguments(CommandArgumentAdapter registry) {
+    default void defineCommandArguments(GameRegistryAdapter<SerializableArgument.Type<?>> registry) {
     }
 
     /**

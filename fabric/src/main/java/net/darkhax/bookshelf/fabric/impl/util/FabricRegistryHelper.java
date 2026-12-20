@@ -10,14 +10,10 @@ import net.darkhax.bookshelf.common.api.service.Services;
 import net.darkhax.bookshelf.common.impl.BookshelfMod;
 import net.darkhax.bookshelf.common.impl.registry.adapter.*;
 import net.darkhax.bookshelf.fabric.impl.data.FabricIngredient;
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
-import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +27,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
+@SuppressWarnings("NullableProblems")
 public final class FabricRegistryHelper {
 
     private final ContentProvider content;
@@ -82,13 +79,13 @@ public final class FabricRegistryHelper {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private void registerClient() {
-        this.content.defineMenuScreens(new MenuScreenAdapter((id, factory) -> MenuScreens.register(id, (MenuScreens.ScreenConstructor) factory::create)));
-        this.content.defineBlockRenderers(new BlockEntityRendererAdapter(BlockEntityRenderers::register));
+//        this.content.defineMenuScreens(new MenuScreenAdapter((id, factory) -> MenuScreens.register(id, (MenuScreens.ScreenConstructor) factory::create)));
+//        this.content.defineBlockRenderers(new BlockEntityRendererAdapter(BlockEntityRenderers::register));
     }
 
     private void registerCommands() {
         CommandRegistrationCallback.EVENT.register(this.content::defineCommands);
-        this.content.defineCommandArguments(new CommandArgumentAdapter(this.context, (rl, info) -> registerCommandArgument(rl, info.get())));
+        this.content.defineCommandArguments(new GameRegistryAdapter<>(this.context, Registries.COMMAND_ARGUMENT_TYPE, adapt(BuiltInRegistries.COMMAND_ARGUMENT_TYPE)));
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -100,11 +97,6 @@ public final class FabricRegistryHelper {
         else {
             DynamicRegistries.register(forcedKey, dataCodec);
         }
-    }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static void registerCommandArgument(Identifier key, CommandArgumentAdapter.TypeInfo type) {
-        ArgumentTypeRegistry.registerArgumentType(key, type.argType(), type.typeIfo());
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

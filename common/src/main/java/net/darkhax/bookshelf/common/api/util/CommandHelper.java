@@ -6,15 +6,35 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.darkhax.bookshelf.common.api.commands.IEnumCommand;
-import net.darkhax.bookshelf.common.api.commands.PermissionLevel;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.entity.Entity;
 
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class CommandHelper {
+
+    /**
+     * Compares permission levels based on their int ID. This is similar to the behavior of
+     * {@link PermissionLevel#isEqualOrHigherThan(PermissionLevel)}.
+     */
+    public static final Comparator<PermissionLevel> PERMISSION_LEVEL_COMPARATOR = Comparator.comparingInt(PermissionLevel::id);
+
+    public static final Map<PermissionLevel, PermissionCheck> LEVEL_TO_CHECKS = Map.of(
+            PermissionLevel.ALL, CommandPermissionLevels.LEVEL_ALL,
+            PermissionLevel.MODERATORS, CommandPermissionLevels.LEVEL_MODERATORS,
+            PermissionLevel.GAMEMASTERS, CommandPermissionLevels.LEVEL_GAMEMASTERS,
+            PermissionLevel.ADMINS, CommandPermissionLevels.LEVEL_ADMINS,
+            PermissionLevel.OWNERS, CommandPermissionLevels.LEVEL_OWNERS
+    );
 
     /**
      * Creates a command with branching paths that represent the values of an enum.
@@ -26,7 +46,7 @@ public class CommandHelper {
      */
     public static <T extends Enum<T> & IEnumCommand> LiteralArgumentBuilder<CommandSourceStack> buildFromEnum(String parent, Class<T> enumClass) {
         final LiteralArgumentBuilder<CommandSourceStack> parentNode = LiteralArgumentBuilder.literal(parent);
-        parentNode.requires(getLowestLevel(enumClass));
+        parentNode.requires(Commands.hasPermission(LEVEL_TO_CHECKS.get(getLowestLevel(enumClass))));
         buildFromEnum(parentNode, enumClass);
         return parentNode;
     }
@@ -44,7 +64,7 @@ public class CommandHelper {
         }
         for (T enumEntry : enumClass.getEnumConstants()) {
             final LiteralArgumentBuilder<CommandSourceStack> literal = LiteralArgumentBuilder.literal(enumEntry.getCommandName());
-            literal.requires(enumEntry.requiredPermissionLevel()).executes(enumEntry);
+            literal.requires(Commands.hasPermission(LEVEL_TO_CHECKS.get(enumEntry.requiredPermissionLevel()))).executes(enumEntry);
             parent.then(literal);
         }
     }
@@ -60,13 +80,7 @@ public class CommandHelper {
         if (!enumClass.isEnum()) {
             throw new IllegalStateException("Class '" + enumClass.getCanonicalName() + "' is not an enum!");
         }
-        PermissionLevel lowest = PermissionLevel.OWNER;
-        for (T enumEntry : enumClass.getEnumConstants()) {
-            if (enumEntry.requiredPermissionLevel().level() < lowest.level()) {
-                lowest = enumEntry.requiredPermissionLevel();
-            }
-        }
-        return lowest;
+        return Arrays.stream(enumClass.getEnumConstants()).map(IEnumCommand::requiredPermissionLevel).min(PERMISSION_LEVEL_COMPARATOR).orElse(PermissionLevel.OWNERS);
     }
 
     /**

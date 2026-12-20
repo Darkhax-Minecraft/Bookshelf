@@ -18,11 +18,15 @@ public class InputSlot extends Slot {
     private final Predicate<ItemStack> canPlace;
 
     public InputSlot(Container container, int slot, int x, int y, Identifier emptyTexture) {
-        this(container, slot, x, y, emptyTexture, stack -> true);
+        this(container, slot, x, y, emptyTexture, Section.INPUT);
     }
 
-    public InputSlot(Container container, int slot, int x, int y, Identifier emptyTexture, Predicate<ItemStack> canPlace) {
-        super(container, slot, x, y);
+    public InputSlot(Container container, int slot, int x, int y, Identifier emptyTexture, Section section) {
+        this(container, slot, x, y, emptyTexture, stack -> true, section);
+    }
+
+    public InputSlot(Container container, int slot, int x, int y, Identifier emptyTexture, Predicate<ItemStack> canPlace, Section section) {
+        super(container, slot, x, y, section);
         this.emptyTexture = emptyTexture;
         this.canPlace = canPlace;
     }

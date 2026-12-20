@@ -3,7 +3,6 @@ package net.darkhax.bookshelf.common.impl;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.serialization.MapCodec;
-import net.darkhax.bookshelf.common.api.commands.PermissionLevel;
 import net.darkhax.bookshelf.common.api.commands.args.FontArgument;
 import net.darkhax.bookshelf.common.api.commands.args.TagArgument;
 import net.darkhax.bookshelf.common.api.data.conditions.ILoadCondition;
@@ -18,16 +17,17 @@ import net.darkhax.bookshelf.common.impl.data.criterion.trigger.AdvancementTrigg
 import net.darkhax.bookshelf.common.impl.data.ingredient.*;
 import net.darkhax.bookshelf.common.impl.data.loot.entries.LootItemStack;
 import net.darkhax.bookshelf.common.impl.recipe.smithing.ComponentSmithingRecipe;
-import net.darkhax.bookshelf.common.impl.registry.adapter.CommandArgumentAdapter;
 import net.darkhax.bookshelf.common.impl.registry.adapter.IngredientTypeAdapter;
 import net.darkhax.bookshelf.common.impl.registry.adapter.LootDescriptionAdapter;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.advancements.triggers.CriterionTrigger;
 
 public class BookshelfContent implements ContentProvider {
 
@@ -43,7 +43,7 @@ public class BookshelfContent implements ContentProvider {
 
     @Override
     public void defineCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection selection) {
-        final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(BookshelfMod.MOD_ID).requires(PermissionLevel.MODERATOR);
+        final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(BookshelfMod.MOD_ID).requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_MODERATORS));
         root.then(HandCommand.build(context));
         root.then(FontCommand.build());
         root.then(RenameCommand.build(context));
@@ -57,9 +57,9 @@ public class BookshelfContent implements ContentProvider {
     }
 
     @Override
-    public void defineCommandArguments(CommandArgumentAdapter registry) {
-        registry.add("font", FontArgument.class, FontArgument.SERIALIZER);
-        registry.add("tag", TagArgument.class, TagArgument.SERIALIZER);
+    public void defineCommandArguments(GameRegistryAdapter<SerializableArgument.Type<?>> registry) {
+        registry.add("font", FontArgument.TYPE);
+        registry.add("tag", TagArgument.TYPE);
     }
 
     @Override
