@@ -1,0 +1,20 @@
+{
+  "tag.item.bookshelf.creative_tab.minecraft.redstone_blocks": "Редстоун Таб",
+  "tag.item.bookshelf.creative_tab.minecraft.food_and_drinks": "Еда и напитки Tab",
+  "tag.item.bookshelf.creative_tab.minecraft.op_blocks": "Вкладка блоков оператора",
+  "tag.item.bookshelf.creative_tab.minecraft.combat": "Боевой таб",
+  "format.bookshelf.spaced": "%2$s: %1$s",
+  "format.bookshelf.none": "%s %s",
+  "format.bookshelf.center": "%s: %s",
+  "tag.item.bookshelf.creative_tab.minecraft.natural_blocks": "Естественные блоки Tab",
+  "format.bookshelf.left": "%s: %s",
+  "format.bookshelf.right": "%1$s: %2$s",
+  "__formatting": "Герметизирует чашу и её рабочий блок, позволяя работать с газами без потерь",
+  "tag.item.bookshelf.creative_tab.minecraft.building_blocks": "Строительные блоки Tab",
+  "tag.item.bookshelf.creative_tab.minecraft.spawn_eggs": "Вкладка яиц призыва",
+  "tag.item.bookshelf.creative_tab.minecraft.functional_blocks": "Функциональные блоки Tab",
+  "tag.item.bookshelf.creative_tab.minecraft.colored_blocks": "Цветные блоки Tab",
+  "tag.item.bookshelf.creative_tab.minecraft.ingredients": "Ингредиенты Tab",
+  "tag.item.bookshelf.creative_tab.minecraft.tools_and_utilities": "Вкладка инструментов и утилит",
+  "format.bookshelf.unit_rate": "%s / %s"
+}
